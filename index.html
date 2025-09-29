@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive JavaScript Lesson</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter for text, JetBrains Mono for code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Styles -->
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc; /* bg-slate-50 */
+        color: #334155; /* bg-slate-700 */
+      }
+
+      /* Applying JetBrains Mono to code blocks and inline code */
+      pre,
+      code {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* Custom style for the active navigation link */
+      .active-link {
+        background-color: #eef2ff; /* indigo-50 */
+        color: #4338ca; /* indigo-600 */
+        font-weight: 600;
+        box-shadow: 3px 0 0 0 #4f46e5 inset; /* indigo-600 */
+      }
+
+      /* Smooth scrolling for anchor links */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Style for the summary element in collapsible sections */
+      details > summary {
+        list-style: none;
+      }
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800">
+    <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row">
+      <!-- Left Column: Sticky Sidebar -->
+      <aside
+        class="w-full md:w-64 lg:w-72 md:sticky md:top-0 md:h-screen p-6 bg-white border-r border-slate-200 shadow-sm"
+      >
+        <h1 class="text-xl font-bold text-indigo-600 mb-8">JS Lessons</h1>
+        <nav id="lesson-nav" class="space-y-1">
+          <h2
+            class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-4 pt-4 pb-2"
+          >
+            Core Concepts
+          </h2>
+          <a
+            href="#async-js"
+            class="nav-link block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100 transition-colors duration-150"
+            >Asynchronous JS</a
+          >
+          <a
+            href="#json"
+            class="nav-link block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100 transition-colors duration-150"
+            >Objects & JSON</a
+          >
+
+          <h2
+            class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-4 pt-6 pb-2"
+          >
+            Practice
+          </h2>
+          <a
+            href="#weather-app"
+            class="nav-link block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100 transition-colors duration-150"
+            >Interactive Weather App</a
+          >
+        </nav>
+      </aside>
+
+      <!-- Right Column: Main Content -->
+      <main class="flex-1 p-6 md:p-12 bg-slate-50">
+        <!-- Section 1: Asynchronous JS -->
+        <section id="async-js" class="lesson-content space-y-8">
+          <h2
+            class="text-3xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-6"
+          >
+            Asynchronous JavaScript
+          </h2>
+
+          <div
+            class="p-5 bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg shadow-sm"
+          >
+            <p class="font-semibold text-indigo-800">
+              🧠 Intuition First: What is Async JS?
+            </p>
+            <p class="mt-2 text-slate-700">
+              Normally, JavaScript runs tasks one after another (synchronously).
+              If a task takes a long time, everything else has to wait.
+              Asynchronous JS allows the browser to start a long-running task
+              (like fetching data), move on to other tasks, and then return to
+              the first task when it's finished. This prevents the user
+              interface from freezing.
+            </p>
+          </div>
+
+          <h3 class="text-2xl font-semibold pt-4 text-slate-900">
+            1. Callbacks (The Original Method)
+          </h3>
+          <p>
+            A callback is a function passed into another function as an
+            argument, which is then invoked inside the outer function to
+            complete some kind of routine or action.
+          </p>
+          <div class="bg-slate-900 rounded-xl shadow-lg overflow-hidden">
+            <div
+              class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">javascript</span>
+            </div>
+            <pre
+              class="text-white p-4 overflow-x-auto"
+            ><code>console.log("Start");
+
+setTimeout(() => {
+  console.log("This runs after 2 seconds");
+}, 2000);
+
+console.log("End");
+
+// Output:
+// Start
+// End
+// This runs after 2 seconds</code></pre>
+          </div>
+
+          <!-- Sidenote for setTimeout -->
+          <div
+            class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm"
+          >
+            <h4 class="font-semibold text-indigo-600">
+              Language Pause: What is `setTimeout`?
+            </h4>
+            <p class="mt-2 text-sm text-slate-600">
+              `setTimeout` is a web API (provided by the browser, not JavaScript
+              itself) that schedules a function to be executed after a specified
+              delay in milliseconds. It doesn't pause the code; it tells the
+              browser "Hey, run this function later, but keep going with the
+              rest of the script for now." This is a classic example of
+              non-blocking, asynchronous behavior.
+            </p>
+          </div>
+
+          <h3 class="text-2xl font-semibold pt-4 text-slate-900">
+            2. Promises
+          </h3>
+          <p>
+            A Promise is an object representing the eventual completion (or
+            failure) of an asynchronous operation. It's like an IOU for a value
+            that you don't have yet. It can be in one of three states: pending,
+            fulfilled, or rejected.
+          </p>
+          <div class="bg-slate-900 rounded-xl shadow-lg overflow-hidden">
+            <div
+              class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">javascript</span>
+            </div>
+            <pre
+              class="text-white p-4 overflow-x-auto"
+            ><code>const fetchData = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    // We can either resolve (success) or reject (failure)
+    resolve("Data is ready!");
+  }, 2000);
+});
+
+fetchData.then(data => {
+  console.log(data); // "Data is ready!"
+});</code></pre>
+          </div>
+
+          <!-- Sidenote for .then() -->
+          <div
+            class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm"
+          >
+            <h4 class="font-semibold text-indigo-600">
+              Language Pause: How does `.then()` work?
+            </h4>
+            <p class="mt-2 text-sm text-slate-600">
+              The `.then()` method is attached to a Promise. It takes a function
+              that will be executed only when the Promise is successfully
+              `resolved`. The value passed to `resolve()` inside the promise
+              becomes the argument for the function inside `.then()`. This
+              allows you to chain asynchronous operations in a much cleaner way
+              than nested callbacks.
+            </p>
+          </div>
+
+          <h3 class="text-2xl font-semibold pt-4 text-slate-900">
+            3. `async` / `await` (The Modern Way)
+          </h3>
+          <p>
+            `async/await` is modern syntax built on top of Promises that makes
+            asynchronous code look and behave more like synchronous code, making
+            it easier to read and write.
+          </p>
+          <div class="bg-slate-900 rounded-xl shadow-lg overflow-hidden">
+            <div
+              class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">javascript</span>
+            </div>
+            <pre
+              class="text-white p-4 overflow-x-auto"
+            ><code>function getData() {
+  return new Promise(resolve => {
+    setTimeout(() => resolve("Fetched data!"), 2000);
+  });
+}
+
+async function main() {
+  console.log("Start");
+  
+  // 'await' pauses the function execution until the Promise resolves
+  const result = await getData(); 
+  console.log(result);
+  
+  console.log("End");
+}
+
+main();
+
+// Output:
+// Start
+// Fetched data!
+// End</code></pre>
+          </div>
+          <!-- Sidenote for async/await -->
+          <div
+            class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm"
+          >
+            <h4 class="font-semibold text-indigo-600">
+              Language Pause: The `async` and `await` keywords
+            </h4>
+            <p class="mt-2 text-sm text-slate-600">
+              The `async` keyword is placed before a function to signify that it
+              will always return a Promise. The `await` keyword can only be used
+              inside an `async` function. It pauses the execution of the `async`
+              function and waits for the Promise to resolve, then resumes the
+              function's execution and returns the resolved value. It's a
+              powerful way to handle dependencies in async operations without
+              complex `.then()` chains.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: JSON -->
+        <section
+          id="json"
+          class="lesson-content space-y-8"
+          style="display: none"
+        >
+          <h2
+            class="text-3xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-6"
+          >
+            JavaScript Objects & JSON
+          </h2>
+
+          <p>
+            An <span class="font-semibold text-slate-900">object</span> in
+            JavaScript is a data structure that stores data in key-value pairs.
+            <span class="font-semibold text-slate-900"
+              >JSON (JavaScript Object Notation)</span
+            >
+            is a lightweight text format for data interchange that looks very
+            similar to JS objects but is much stricter and used for sending data
+            between a server and a web application.
+          </p>
+
+          <h3 class="text-2xl font-semibold pt-4 text-slate-900">
+            1. The JavaScript Object
+          </h3>
+          <div class="bg-slate-900 rounded-xl shadow-lg overflow-hidden">
+            <div
+              class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">javascript</span>
+            </div>
+            <pre
+              class="text-white p-4 overflow-x-auto"
+            ><code>// A 'person' object
+const person = {
+  name: "Alice",
+  age: 25,
+  isStudent: true,
+  hobbies: ["reading", "coding"],
+  greet: function() { console.log("Hello!"); }
+};
+
+console.log(person.name); // Access using dot notation: "Alice"
+person.greet(); // Objects can have methods (functions)</code></pre>
+          </div>
+
+          <h3 class="text-2xl font-semibold pt-4 text-slate-900">
+            2. The JSON String
+          </h3>
+          <p>
+            JSON is just a string. Its keys must be double-quoted, and its
+            values are limited to strings, numbers, booleans, arrays, or other
+            JSON objects. No functions allowed!
+          </p>
+          <div class="bg-slate-900 rounded-xl shadow-lg overflow-hidden">
+            <div
+              class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+              </div>
+              <span class="text-xs text-slate-400 font-medium">json</span>
+            </div>
+            <pre
+              class="text-white p-4 overflow-x-auto"
+            ><code>// JSON as a string (notice all keys are in double quotes)
+const jsonString = '{"name": "Alice", "age": 25, "isStudent": true, "hobbies": ["reading", "coding"]}';
+</code></pre>
+          </div>
+
+          <h3 class="text-2xl font-semibold pt-4 text-slate-900">
+            3. Converting Between Them
+          </h3>
+          <p>
+            We use two primary methods to convert between JS objects and JSON
+            strings.
+          </p>
+
+          <ul class="list-disc list-inside space-y-6">
+            <li>
+              <strong>`JSON.stringify()`</strong>: Converts a JavaScript object
+              into a JSON string.
+              <div
+                class="bg-slate-900 rounded-xl shadow-lg overflow-hidden mt-2"
+              >
+                <div
+                  class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+                >
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                  </div>
+                  <span class="text-xs text-slate-400 font-medium"
+                    >javascript</span
+                  >
+                </div>
+                <pre
+                  class="text-white p-4 overflow-x-auto"
+                ><code>const person = { name: "Alice", age: 25 };
+const jsonData = JSON.stringify(person);
+console.log(jsonData); 
+// Output: '{"name":"Alice","age":25}' (a string)</code></pre>
+              </div>
+              <!-- Sidenote for stringify -->
+              <div
+                class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm mt-3"
+              >
+                <h4 class="font-semibold text-indigo-600">
+                  Use Case: When to `stringify`?
+                </h4>
+                <p class="mt-2 text-sm text-slate-600">
+                  You use `JSON.stringify()` when you need to send data from
+                  your JavaScript code to another system. Common examples
+                  include sending data to a server API or storing complex data
+                  in `localStorage`, which can only store strings.
+                </p>
+              </div>
+            </li>
+            <li>
+              <strong>`JSON.parse()`</strong>: Converts a JSON string back into
+              a JavaScript object.
+              <div
+                class="bg-slate-900 rounded-xl shadow-lg overflow-hidden mt-2"
+              >
+                <div
+                  class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+                >
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                  </div>
+                  <span class="text-xs text-slate-400 font-medium"
+                    >javascript</span
+                  >
+                </div>
+                <pre
+                  class="text-white p-4 overflow-x-auto"
+                ><code>const jsonString = '{"name":"Alice","age":25}';
+const obj = JSON.parse(jsonString);
+console.log(obj.name); // "Alice" (now it's a real object)</code></pre>
+              </div>
+              <!-- Sidenote for parse -->
+              <div
+                class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm mt-3"
+              >
+                <h4 class="font-semibold text-indigo-600">
+                  Use Case: When to `parse`?
+                </h4>
+                <p class="mt-2 text-sm text-slate-600">
+                  You use `JSON.parse()` when you receive data from an external
+                  source (like an API) as a string, and you need to convert it
+                  into a usable JavaScript object so you can access its
+                  properties with dot notation (`obj.name`).
+                </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section 3: Weather App -->
+        <section
+          id="weather-app"
+          class="lesson-content space-y-8"
+          style="display: none"
+        >
+          <h2
+            class="text-3xl font-bold text-slate-900 border-b border-slate-200 pb-3 mb-6"
+          >
+            Practice: Interactive Weather App
+          </h2>
+          <p>
+            This live example demonstrates everything we've learned. It uses
+            `async/await` and `fetch` to get data from two different API
+            endpoints. It then parses the JSON response and displays the result
+            on the page. Try typing a city name and see it in action!
+          </p>
+
+          <!-- Interactive Component -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-lg border border-slate-200"
+          >
+            <h3 class="text-xl font-semibold mb-4 text-center text-slate-800">
+              🌦 Weather App
+            </h3>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input
+                id="cityInput"
+                type="text"
+                placeholder="Enter city (e.g., London)"
+                class="flex-grow p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-150 ease-in-out"
+              />
+              <button
+                id="searchBtn"
+                class="bg-indigo-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-indigo-700 active:bg-indigo-800 transition-all duration-150 ease-in-out focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:outline-none shadow-sm hover:shadow-md"
+              >
+                Get Weather
+              </button>
+            </div>
+            <div
+              id="weather"
+              class="mt-6 p-4 bg-slate-100 rounded-lg text-center min-h-[120px] flex items-center justify-center font-mono text-slate-600 whitespace-pre-line text-base transition-all duration-300"
+            >
+              Enter a city to see the weather.
+            </div>
+          </div>
+
+          <!-- Collapsible Code Snippets -->
+          <div class="space-y-4 pt-6">
+            <h3 class="text-xl font-semibold text-slate-900">
+              Under the Hood: The Code
+            </h3>
+            <details
+              class="group rounded-lg border bg-white shadow-sm overflow-hidden transition-all duration-300"
+            >
+              <summary
+                class="p-4 font-semibold cursor-pointer flex justify-between items-center group-hover:bg-slate-50 transition-colors"
+              >
+                <span class="text-slate-800">Step 1 – HTML Starter File</span>
+                <svg
+                  class="w-5 h-5 transition-transform transform group-open:rotate-180 text-slate-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  ></path>
+                </svg>
+              </summary>
+              <div class="p-4 border-t border-slate-200 bg-slate-50">
+                <div class="bg-slate-900 rounded-xl shadow-lg overflow-hidden">
+                  <div
+                    class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                      <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                      <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                    </div>
+                    <span class="text-xs text-slate-400 font-medium">html</span>
+                  </div>
+                  <pre
+                    class="text-white p-4 overflow-x-auto"
+                  ><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Weather App&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    input { padding: 8px; font-size: 16px; }
+    button { padding: 8px 12px; margin-left: 6px; }
+    #weather { margin-top: 20px; font-size: 20px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;🌦 Weather App&lt;/h1&gt;
+  &lt;input id="cityInput" type="text" placeholder="Enter city"&gt;
+  &lt;button id="searchBtn"&gt;Get Weather&lt;/button&gt;
+  &lt;div id="weather"&gt;&lt;/div&gt;
+
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+              </div>
+            </details>
+            <details
+              class="group rounded-lg border bg-white shadow-sm overflow-hidden transition-all duration-300"
+            >
+              <summary
+                class="p-4 font-semibold cursor-pointer flex justify-between items-center group-hover:bg-slate-50 transition-colors"
+              >
+                <span class="text-slate-800"
+                  >Step 2 – First Fetch Example (`app.js`)</span
+                >
+                <svg
+                  class="w-5 h-5 transition-transform transform group-open:rotate-180 text-slate-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  ></path>
+                </svg>
+              </summary>
+              <div class="p-4 border-t border-slate-200 bg-slate-50">
+                <div class="bg-slate-900 rounded-xl shadow-lg overflow-hidden">
+                  <div
+                    class="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                      <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                      <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                    </div>
+                    <span class="text-xs text-slate-400 font-medium"
+                      >javascript</span
+                    >
+                  </div>
+                  <pre
+                    class="text-white p-4 overflow-x-auto"
+                  ><code>// DOM References
+const cityInput = document.getElementById("cityInput");
+const searchBtn = document.getElementById("searchBtn");
+const weatherDiv = document.getElementById("weather");
+
+// 1. Fetch city coordinates
+async function fetchCoordinates(city) {
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}`;
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if (!data.results || data.results.length === 0) {
+    return null; // no city found
+  }
+
+  // return only what we need
+  const { latitude, longitude, name, country } = data.results[0];
+  return { latitude, longitude, name, country };
+}
+
+// 2. Fetch weather data
+async function fetchWeather(latitude, longitude) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+  const response = await fetch(url);
+  const data = await response.json();
+
+  return data.current_weather;
+}
+
+// 3. Render result on the page
+function showWeather(location, weather) {
+  if (!location) {
+    weatherDiv.textContent = "City not found 😢";
+    return;
+  }
+
+  const { name, country } = location;
+  const { temperature, windspeed } = weather;
+
+  weatherDiv.textContent = `🌍 ${name}, ${country}
+🌡 Temp: ${temperature}°C
+💨 Wind: ${windspeed} km/h`;
+}
+
+// 4. Main controller function
+async function getWeather(city) {
+  try {
+    const location = await fetchCoordinates(city);
+    if (!location) {
+      showWeather(null, null);
+      return;
+    }
+
+    const weather = await fetchWeather(location.latitude, location.longitude);
+    showWeather(location, weather);
+  } catch (error) {
+    console.error(error);
+    weatherDiv.textContent = "Something went wrong!";
+  }
+}
+
+// 5. Event listener
+searchBtn.addEventListener("click", () => {
+  const city = cityInput.value.trim();
+  if (city) getWeather(city);
+});</code></pre>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Sidenote for DOM Manipulation -->
+          <div
+            class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm"
+          >
+            <h4 class="font-semibold text-indigo-600">
+              Code Breakdown: How does this work?
+            </h4>
+            <ul
+              class="list-disc list-inside mt-2 text-sm text-slate-600 space-y-2"
+            >
+              <li>
+                <strong>`document.getElementById()`</strong>: This is how we get
+                references to the HTML elements (the input, button, and display
+                div) so we can interact with them in JavaScript.
+              </li>
+              <li>
+                <strong>`addEventListener()`</strong>: We attach a "click" event
+                listener to the button. When the button is clicked, it runs our
+                main `getWeather` function.
+              </li>
+              <li>
+                <strong>Template Literals</strong>: The final output is
+                formatted using template literals (backticks `` ` ``). This
+                allows us to embed variables like `${place}` and
+                `${temperature}` directly into a multi-line string, making the
+                code that updates the UI clean and readable.
+              </li>
+              <li>
+                <strong>Destructuring</strong>: We use object destructuring like
+                `const { name, country } = location;` to pull specific
+                properties out of the large objects returned by the API. This is
+                a convenient shorthand.
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Navigation Logic ---
+        const navLinks = document.querySelectorAll(".nav-link");
+        const contentSections = document.querySelectorAll(".lesson-content");
+
+        function updateActiveLink(targetId) {
+          navLinks.forEach((link) => {
+            // Check if link's href matches the target section's ID
+            if (link.getAttribute("href") === `#${targetId}`) {
+              link.classList.add("active-link");
+            } else {
+              link.classList.remove("active-link");
+            }
+          });
+        }
+
+        function showContent(targetId) {
+          contentSections.forEach((section) => {
+            if (section.id === targetId) {
+              section.style.display = "block";
+            } else {
+              section.style.display = "none";
+            }
+          });
+          updateActiveLink(targetId);
+        }
+
+        // Event listener for navigation
+        document
+          .getElementById("lesson-nav")
+          .addEventListener("click", function (e) {
+            if (e.target.tagName === "A") {
+              e.preventDefault();
+              const targetId = e.target.getAttribute("href").substring(1);
+              showContent(targetId);
+              // Scroll to the top of the main content area for better UX on mobile
+              document.querySelector("main").scrollTop = 0;
+            }
+          });
+
+        // Initial state: show the first lesson
+        if (navLinks.length > 0) {
+          const initialTargetId = navLinks[0].getAttribute("href").substring(1);
+          showContent(initialTargetId);
+        }
+
+        // --- Weather App Logic ---
+        const cityInput = document.getElementById("cityInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const weatherDiv = document.getElementById("weather");
+
+        const fetchJSON = async (url) => {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+          return res.json();
+        };
+
+        const geoURL = (name) =>
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+            name
+          )}&count=1&language=en&format=json`;
+
+        const forecastURL = ({ latitude, longitude }) =>
+          `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m&timezone=auto`;
+
+        async function fetchCoordinates(city) {
+          const { results } = await fetchJSON(geoURL(city));
+          if (!results || results.length === 0) return null;
+          const [{ name, country, latitude, longitude, timezone, admin1 }] =
+            results;
+          return { name, country, admin1, latitude, longitude, timezone };
+        }
+
+        async function fetchCurrentWeather(coords) {
+          const data = await fetchJSON(forecastURL(coords));
+          const {
+            current: {
+              temperature_2m: temperature,
+              relative_humidity_2m: humidity,
+              time = "",
+            } = {},
+            current_units: {
+              temperature_2m: tUnit = "°C",
+              relative_humidity_2m: hUnit = "%",
+            } = {},
+            timezone = "local time",
+          } = data;
+          return { temperature, humidity, tUnit, hUnit, time, timezone };
+        }
+
+        function showWeather(location, weather) {
+          if (!location) {
+            weatherDiv.textContent = "City not found 😢\nPlease try another.";
+            return;
+          }
+          if (!weather) {
+            weatherDiv.textContent = "Weather unavailable. Please try again.";
+            return;
+          }
+          const { name, country, admin1 } = location;
+          const { temperature, humidity, tUnit, hUnit, time, timezone } =
+            weather;
+          const place = [name, admin1, country].filter(Boolean).join(", ");
+          const when = time
+            ? `As of ${new Date(time).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              })} (${timezone})`
+            : "";
+
+          weatherDiv.innerHTML = `
+                    <div class="flex flex-col items-center justify-center gap-2">
+                        <div class="text-xl font-bold text-indigo-700">🌍 ${place}</div>
+                        ${
+                          when
+                            ? `<div class="text-sm text-slate-500">🕒 ${when}</div>`
+                            : ""
+                        }
+                        <div class="mt-3 flex justify-center gap-6 text-lg">
+                            <p><span class="font-semibold">Temp:</span> ${
+                              temperature ?? "—"
+                            }${tUnit}</p>
+                            <p><span class="font-semibold">Humidity:</span> ${
+                              humidity ?? "—"
+                            }${hUnit}</p>
+                        </div>
+                    </div>
+                `;
+        }
+
+        async function getWeather(city) {
+          try {
+            weatherDiv.textContent = "Loading…";
+            const location = await fetchCoordinates(city);
+            if (!location) {
+              showWeather(null, null);
+              return;
+            }
+            const weather = await fetchCurrentWeather(location);
+            showWeather(location, weather);
+          } catch (err) {
+            console.error(err);
+            weatherDiv.textContent =
+              "Something went wrong. Check the console and try again.";
+          }
+        }
+
+        // Event listeners for the weather app
+        searchBtn.addEventListener("click", () => {
+          const city = cityInput.value.trim();
+          if (city) getWeather(city);
+        });
+
+        cityInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            const city = cityInput.value.trim();
+            if (city) getWeather(city);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
